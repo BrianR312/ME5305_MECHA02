@@ -1,5 +1,4 @@
-# ME5305_MECHA02 
-# CHDBot: LiDAR Navigation Robot
+# ME5305_MECHA02 CHDBot: LiDAR Navigation Robot
 
 ## Contributors
 * Brian Ribbe
