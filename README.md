@@ -14,7 +14,19 @@ Further details, including videos of our demo and reflection on the project, can
 
 ## Repository Contents
 
-
+| File or Folder | Description |
+| --- | --- |
+| `Core/` | Application source code, header files, and microcontroller startup code. |
+| `Drivers/` | STM32 HAL and CMSIS files used to interface with the microcontroller. |
+| `Middlewares/` | Libraries supporting USB communication. |
+| `Test Files/` | Files used to validate subsystems and paramaterize motors. |
+| `USB_Device/` | USB device configuration and application code. |
+| `CHDBOT.ioc` | STM32CubeMX pin and peripheral configuration. |
+| `.project` | Project information used by STM32CubeIDE. |
+| `.cproject` | Compiler settings, include paths, and build configurations. |
+| `.mxproject` | STM32CubeMX project-generation information. |
+| `STM32G431RBTX_FLASH.ld` | Linker script defining the microcontroller’s memory layout. |
+| `CHDBOT Debug.launch` | Saved STM32CubeIDE debug configuration. |
 
 ## Hardware
 
@@ -27,14 +39,35 @@ The project uses the following major components:
 - Two DC gearmotors with wheel encoders
 - Differential-drive robot chassis
 - Custom PCB with integrated power distribution
+- 2S LiPo battery using an XT-30 connector
 
 ## Firmware Build and Flash
 
+### Requirements
 
+- STM32CubeIDE
+- STM32Cube firmware package
+- An ST-LINK programmer and USB cable
+- Access to the board’s SWD programming connections
+- A complete copy of this repository
 
-1. Add the complete firmware used for the demonstration.
-2. Add the final schematic, PCB design, and relevant fabrication files.
-3. Confirm the PCB revision and document the tested build, flash, and startup procedures.
-4. Add photos, measurements, and demonstration videos to the portfolio.
-5. Replace the portfolio link at the top of this README with the published project-page URL.
-6. Confirm that the portfolio links back to this repository.
+The project is configured for an STM32G431RBT6 MCU.
+
+### Build
+
+1. Clone or download this repository and extract it if downloaded as a ZIP.
+2. Open STM32CubeIDE.
+3. Select File → Import → General → Existing Projects into Workspace.
+4. Choose the folder containing `.project` and select the CHDBOT project.
+5. Click Finish, then select the project in Project Explorer.
+6. Select Project → Build Project.
+
+### Flash
+
+1. Connect the ST-LINK programmer to the board’s SWDIO, SWCLK, and GND connections. Connect the target-voltage reference if required by your programmer.
+2. Power the robot’s control board using its intended power supply.
+3. Connect the ST-LINK to your computer.
+4. In STM32CubeIDE, select the CHDBOT project and click Run → Debug.
+6. Click Resume to run the firmware.
+
+For initial testing, support the robot so its wheels can spin freely. Wheels should vary speed based on LiDAR target location.
