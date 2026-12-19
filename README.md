@@ -46,7 +46,7 @@ The project uses the following major components:
 ### Requirements
 
 - STM32CubeIDE
-- STM32Cube firmware package
+- STM32CubeMX firmware package
 - An ST-LINK programmer and USB cable
 - Access to the board’s SWD programming connections
 - A complete copy of this repository
