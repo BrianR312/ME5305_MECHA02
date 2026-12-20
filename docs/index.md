@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 2D-LiDAR Person Follower
+title: CHDBot
 subtitle: A differential-drive robot with person following capability using 2D LiDAR and cascaded PI control.
 repository_url: "https://github.com/BrianR312/ME5305_MECHA02"
 ---
