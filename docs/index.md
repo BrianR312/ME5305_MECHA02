@@ -1,40 +1,22 @@
 ---
 layout: default
-title: CHDBOT
-subtitle: A differential-drive robot that demonstrated person following using 2D LiDAR and cascaded PI control.
+title: CHDBot
+subtitle: A differential-drive robot with person following capability using 2D LiDAR and cascaded PI control.
 repository_url: "https://github.com/BrianR312/ME5305_MECHA02"
 ---
 
-## The Project: Bringing Sensing and Motion Together
+## Project Overview
 
-The group demonstrated person following by combining 2D LiDAR data with cascaded PI control on a compact mobile robot. A custom STM32-based controller interfaces with the sensors and motor driver, while the chassis carries the battery, electronics, wheels, and LiDAR.
+CHDBot is a differential-drive mobile robot designed to follow a person using onboard sensing and control. Built on a Pololu ROMI chassis, the robot combines a custom STM32-based control board with a 2D LiDAR, wheel encoders, and a BNO055 inertial measurement unit. The robot features working state estimation using a custom observer based on chassis kinematics and odometry as well as cascade proportional-integral (PI) control for motor commands. The project combines custom electronics, embedded firmware, sensor integration, and closed-loop motor control in a single mobile platform.
 
 ![Conceptual subsystem connections between the STM32 controller, battery, sensors, and motor drive](assets/system.svg)
 
-## Design and Implementation
+## Demonstrations
 
-### Motion and Feedback
+## System Design and Implementation
 
-Two driven wheels allow differential motion. Encoder counts are converted to wheel travel; the supplied motor task uses a 70 mm wheel diameter and 1,437 counts per revolution as its configured assumptions. The task includes proportional–integral control and limits on its output.
+## Testing
 
-### Following Control
-
-The demonstrated robot used cascaded PI control with LiDAR data to follow a person. The inputs, outputs, rates, and tuning of each control loop still need to be confirmed against the demonstrated firmware.
-
-### Sensor Interfaces
-
-The source includes a BNO055 driver using I²C and an RPLIDAR driver using UART and DMA. An observer module is present for combining system information; its operation on the demonstrated system needs confirmation.
-
-### Firmware Organization
-
-Device drivers provide hardware operations, motor tasks implement control, and the application loop coordinates startup and calls. This separation makes individual subsystems easier to test.
+## Final Thoughts
 
 
-## Testing and Demonstration
-
-The group reports a successful person-following demonstration using 2D LiDAR and cascaded PI control. Add the test setup, conditions, observed behavior, and limitations here, along with a labeled video explaining what to watch for.
-
-
-## Making the Work Reproducible
-
-Publish the complete tested firmware project and hardware design, then document tool versions, wiring, startup, measurements, and demonstrated integration. Add photos, plots, and video evidence before submitting the project.
