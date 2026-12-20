@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} | ME 5305</title>
+  <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+</head>
+<body>
+  <header>
+    <nav>
+      <span>ME 5305 · PROJECT PORTFOLIO</span>
+      {% if page.repository_url and page.repository_url != '' %}
+      <a href="{{ page.repository_url | escape }}">Project repository</a>
+      {% else %}
+      <span>Repository link: add URL in index.md</span>
+      {% endif %}
+    </nav>
+    <div class="hero">
+      <p class="eyebrow">EMBEDDED SYSTEMS / ROBOTICS</p>
+      <h1>{{ page.title | escape }}</h1>
+      <p class="lede">{{ page.subtitle | escape }}</p>
+      <p class="badge">Draft · demonstration and build details awaiting confirmation</p>
+    </div>
+  </header>
+  <main>{{ content }}</main>
+  <footer>CHDBOT · ME 5305 <span>Portfolio draft</span></footer>
+</body>
+</html>
