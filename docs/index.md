@@ -62,7 +62,7 @@ To communicate changes between tasks, shared structures are defined in shares_an
 
 3. **Motor control:** The left and right velocity references are calculated based on the distance and steering control changes, then passed to the motor control task. A PI controller compares each requested velocity with the velocity measured by its encoder. The controller then adjusts the motor duty cycle to reduce the error. The motor controllers update more frequently than the person-following logic, giving them multiple iterations to respond to each new command.
 
-![Person-following cascade control diagram]({{ '/assets/images/Cascade Control Diagram.png' | relative_url }})
+![Person-following cascade control diagram]({{ '/assets/Cascade Control Diagram.png' | relative_url }})
 
 ### Person-Following
 
@@ -71,6 +71,8 @@ The person-following behavior uses LiDAR measurements to determine the distance 
 The distance and angle are used to control the robot’s motion. The distance determines whether the robot should move forward to follow the person or stop when it is close enough. The angle indicates whether the person is to the left or right of the robot’s forward direction and is used to determine our heading error. The robot can then adjust the left and right wheel velocity references to turn toward the person while moving. As new LiDAR measurements are received, these references can be updated so the robot continues to follow changes in the person’s position.
 
 ### LiDAR Interface
+
+Because the LiDAR runs continuously and independently of the MCU, we could not interact with it using cooperative multitasking. Instead, we used UART and circular direct memory access (DMA) to receive scan data continuously. DMA writes incoming bytes into a 4096-byte buffer and wraps back to the beginning when it reaches the end, allowing data collection to continue without the MCU handling every byte individually. The LiDAR driver tracks its own read position and processes new bytes as they become available. These bytes are placed into a smaller rolling buffer, where the driver checks for valid five-byte scan points and extracts each point’s distance, angle, quality, and new-scan indicator. The program must read the data quickly enough to prevent unread bytes from being overwritten when the DMA buffer wraps around, but requires less complexity than reading each byte as it comes in.
 
 ## Testing
 
