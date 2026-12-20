@@ -13,8 +13,7 @@ For information on how to use our code, see the GitHub repository linked above.
 
 ## Person Following Demo
 
-** FOR BEN **
-add your vid
+({{ '/assets/IMG_2670.mov' | relative_url }})
 
 ## Hardware and Electronics
 
