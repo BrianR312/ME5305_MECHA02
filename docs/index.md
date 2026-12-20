@@ -70,7 +70,7 @@ The person-following behavior uses LiDAR measurements to determine the distance 
 
 The distance and angle are used to control the robot’s motion. The distance determines whether the robot should move forward to follow the person or stop when it is close enough. The angle indicates whether the person is to the left or right of the robot’s forward direction and is used to determine our heading error. The robot can then adjust the left and right wheel velocity references to turn toward the person while moving. As new LiDAR measurements are received, these references can be updated so the robot continues to follow changes in the person’s position.
 
-![Person-following cascade control diagram]({{ '/assets/lidar_fov_90' | relative_url }})
+![Person-following cascade control diagram]({{ '/assets/lidar_fov_90_transparent.png' | relative_url }})
 
 ### LiDAR Interface
 
