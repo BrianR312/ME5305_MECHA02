@@ -60,7 +60,9 @@ To communicate changes between tasks, shared structures are defined in shares_an
 
 2. **Steering control:** The target angle is used as the steering error where 0 degrees is directly in front of the robot. A proportional-integral (PI) controller calculates a steering correction based on this error and its accumulated value. The correction is added to the left wheel’s velocity reference and subtracted from the right wheel’s reference, allowing the robot to turn toward the target. If the target is at a large angle, the robot stops its forward motion and turns in place to face it before moving forward again.
 
-3. **Motor control:** The left and right velocity references are passed to the motor control task. A PI controller compares each requested velocity with the velocity measured by its encoder. The controller then adjusts the motor duty cycle to reduce the error. The motor controllers update more frequently than the person-following logic, giving them multiple iterations to respond to each new command.
+3. **Motor control:** The left and right velocity references are calculated based on the distance and steering control changes, then passed to the motor control task. A PI controller compares each requested velocity with the velocity measured by its encoder. The controller then adjusts the motor duty cycle to reduce the error. The motor controllers update more frequently than the person-following logic, giving them multiple iterations to respond to each new command.
+
+
 
 ### Person-Following
 
