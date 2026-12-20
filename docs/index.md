@@ -46,8 +46,17 @@ Include hand calcs
 
 ## Software and Control
 
-** FOR BRIAN **
-Everything
+### Software Architecture
+
+The robot’s software is organized into hardware drivers and higher-level behaviors. The hardware drivers provide interfaces to components such as the motors, encoders, IMU, and LiDAR. By placing hardware-specific operations in separate modules, the higher-level code can request actions or sensor measurements without needing to manage the details of each peripheral directly. This modular structure also makes individual components easier to test and modify.
+
+Our main file uses a cooperative multitasking approach where functions are called from the main program loop and return control when their work is complete. Each task is responsible for checking when it needs to run rather than relying on an operating system to schedule it. This significantly simplified our scope of software development, but it also required special consideration when assigning task frequencies. For instance, our motor control function uses the system tick to update roughly every 10 ms. Many of our other functions, especially those related to navigation, operated under the assumption that the motors had ample time to respond to requests for a change in wheel velocity. This creates a hierarchy of update rates where tasks that decide high-level behavior are intentionally slowed down to allow low-level tasks to achieve the requested motion. 
+
+To communicate these changes, shared structures are defined in shares_and_queues.h. The Shares structure contains values such as the left and right wheel speed references, controller gains, motor outputs, and encoder positions. The Flags structure contains status indicators that can be used to signal events or coordinate operations between functions. These structures are passed to functions by pointer, allowing multiple parts of the program to access the same data. 
+
+### Person Following Capability
+
+
 
 ## Testing
 
