@@ -5,7 +5,7 @@
 * Ben Backlin
 * Hobbs Hegedus
   
-**Portfolio project page:** [Open the project page](docs/index.html)
+**Portfolio project page:** [Open the project page]([docs/index.html](https://brianr312.github.io/ME5305_MECHA02/))
 
 ## Project Overview
 CHDBot is a differential-drive mobile robot designed to follow a person using onboard sensing and control. Built on a Pololu ROMI chassis, the robot combines a custom STM32-based control board with a 2D LiDAR, wheel encoders, and a BNO055 inertial measurement unit. The robot features working state estimation using a custom observer based on chassis kinematics and odometry as well as cascade proportional-integral (PI) control for motor commands. The project combines custom electronics, embedded firmware, sensor integration, and closed-loop motor control in a single mobile platform.
