@@ -78,8 +78,12 @@ Because the LiDAR runs continuously and independently of the MCU, we could not i
 
 ## Testing
 
-** FOR BRIAN **
+** FOR HOBBS **
+Write abt motor parameterization 
+Include plots
 
+** FOR BRIAN **
+other stuff
 ## Reflection and Future Improvement
 
 ** FOR BEN AND HOBBS **
