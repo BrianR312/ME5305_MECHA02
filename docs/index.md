@@ -50,13 +50,25 @@ Include hand calcs
 
 The robot’s software is organized into hardware drivers and higher-level behaviors. The hardware drivers provide interfaces to components such as the motors, encoders, IMU, and LiDAR. By placing hardware-specific operations in separate modules, the higher-level code can request actions or sensor measurements without needing to manage the details of each peripheral directly. This modular structure also makes individual components easier to test and modify.
 
-Our main file uses a cooperative multitasking approach where functions are called from the main program loop and return control when their work is complete. Each task is responsible for checking when it needs to run rather than relying on an operating system to schedule it. This significantly simplified our scope of software development, but it also required special consideration when assigning task frequencies. For instance, our motor control function uses the system tick to update roughly every 10 ms. Many of our other functions, especially those related to navigation, operated under the assumption that the motors had ample time to respond to requests for a change in wheel velocity. This creates a hierarchy of update rates where tasks that decide high-level behavior are intentionally slowed down to allow low-level tasks to achieve the requested motion. 
+Our main file uses a cooperative multitasking approach where functions are called from the main program loop and return control when their work is complete. Each task is responsible for checking when it needs to run rather than relying on an operating system to schedule it. This significantly simplified our scope of software development, but it also required special consideration when assigning task frequencies. For instance, our motor control function uses the system tick to update roughly every 5 ms. Many of our other functions, especially those related to navigation, operated under the assumption that the motors had ample time to respond to requests for a change in wheel velocity. This creates a hierarchy of update rates where tasks that decide high-level behavior are intentionally slowed down to allow low-level tasks to achieve the requested motion. 
 
-To communicate these changes, shared structures are defined in shares_and_queues.h. The Shares structure contains values such as the left and right wheel speed references, controller gains, motor outputs, and encoder positions. The Flags structure contains status indicators that can be used to signal events or coordinate operations between functions. These structures are passed to functions by pointer, allowing multiple parts of the program to access the same data. 
+To communicate changes between tasks, shared structures are defined in shares_and_queues.h. The Shares structure contains values such as the left and right wheel speed references, controller gains, motor outputs, and encoder positions. The Flags structure contains status indicators that can be used to signal events or coordinate operations between functions. These structures are passed to functions by pointer, allowing multiple parts of the program to access the same data. 
 
-### Person Following Capability
+### Cascade Control
 
+1. **Distance control:** The measured LiDAR distance is used to calculate the distance error between the robot and the target. A proportional controller uses this error to adjust the robot’s forward velocity command, `ctrl_speed`. As the target moves farther away, the commanded forward speed increases.
 
+2. **Steering control:** The target angle is used as the steering error. A proportional-integral (PI) controller calculates a steering correction based on this error and its accumulated value. The correction is added to the left wheel’s velocity reference and subtracted from the right wheel’s reference, allowing the robot to turn toward the target. If the target is at a large angle, the robot turns in place to face it.
+
+3. **Motor control:** The left and right velocity references are passed to the motor control task. A PI controller compares each requested velocity with the velocity measured by its encoder. The controller then adjusts the motor duty cycle to reduce the error. The motor controllers update more frequently than the person-following logic, giving them multiple opportunities to respond to each new command.
+
+### Person-Following
+
+The person-following behavior uses LiDAR measurements to determine the distance and direction of a person relative to the robot. The task_lidar function processes scan points within a selected field of view - in our case 90 degrees -  in front of the robot. Limiting the FOV focuses the behavior on objects in the robot’s forward path and reduces interference from measurements to the sides or behind it. The task then provides a distance and angle that describe the target’s position relative to the robot.
+
+The distance and angle are used to control the robot’s motion. The distance determines whether the robot should move forward to follow the person or stop when it is close enough. The angle indicates whether the person is to the left or right of the robot’s forward direction and is used to determine our heading error. The robot can then adjust the left and right wheel velocity references to turn toward the person while moving. As new LiDAR measurements are received, these references can be updated so the robot continues to follow changes in the person’s position.
+
+### LiDAR Interface
 
 ## Testing
 
