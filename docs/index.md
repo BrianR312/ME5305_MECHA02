@@ -13,7 +13,7 @@ For information on how to use our code, see the GitHub repository linked above.
 
 ## Person Following Demo
 
-({{ '/assets/IMG_2670.mov' | relative_url }})
+![Person Following Demo Video]({{ '/assets/IMG_2670.mov' | relative_url }})
 
 ## Hardware and Electronics
 
