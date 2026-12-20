@@ -62,13 +62,15 @@ To communicate changes between tasks, shared structures are defined in shares_an
 
 3. **Motor control:** The left and right velocity references are calculated based on the distance and steering control changes, then passed to the motor control task. A PI controller compares each requested velocity with the velocity measured by its encoder. The controller then adjusts the motor duty cycle to reduce the error. The motor controllers update more frequently than the person-following logic, giving them multiple iterations to respond to each new command.
 
-![Person-following cascade control diagram]({{ '/assets/Cascade Control Diagram.png' | relative_url }})
+![Person-following cascade control diagram]({{ '/assets/cascade_control.png' | relative_url }})
 
 ### Person-Following
 
 The person-following behavior uses LiDAR measurements to determine the distance and direction of a person relative to the robot. The task_lidar function processes scan points within a selected field of view - in our case 90 degrees - in front of the robot. Limiting the FOV focuses the behavior on objects in the robot’s forward path and reduces interference from measurements to the sides or behind it. The task then provides a distance and angle that describe the target’s position relative to the robot.
 
 The distance and angle are used to control the robot’s motion. The distance determines whether the robot should move forward to follow the person or stop when it is close enough. The angle indicates whether the person is to the left or right of the robot’s forward direction and is used to determine our heading error. The robot can then adjust the left and right wheel velocity references to turn toward the person while moving. As new LiDAR measurements are received, these references can be updated so the robot continues to follow changes in the person’s position.
+
+![Person-following cascade control diagram]({{ '/assets/lidar_fov_90' | relative_url }})
 
 ### LiDAR Interface
 
