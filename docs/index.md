@@ -62,7 +62,7 @@ To communicate changes between tasks, shared structures are defined in shares_an
 
 3. **Motor control:** The left and right velocity references are calculated based on the distance and steering control changes, then passed to the motor control task. A PI controller compares each requested velocity with the velocity measured by its encoder. The controller then adjusts the motor duty cycle to reduce the error. The motor controllers update more frequently than the person-following logic, giving them multiple iterations to respond to each new command.
 
-
+![Person-following cascade control diagram]({{ '/assets/images/Cascade Control Diagram.png' | relative_url }})
 
 ### Person-Following
 
