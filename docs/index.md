@@ -46,6 +46,31 @@ Not enough GND/3v3/5V headers
 
 Talk about board bringup and how we overcame the LDO mix up - testing each component for resistance to validate it and then running off 2 PSUs when LDO removed
 
+A core part of this project was designing a custom PCB in Autodesk Fusion. This led to the creation of a four-layer PCB, manufactured by JLCPCB. This was the final design we created for our power distribution section of the board. 
+
+[Schematic Sheet 2]({{ '/assets/ME5305_CHDBot_Sheet2.pdf' | relative_url }})
+
+### Power Distribution
+To power our robot, we used a 2S LiPo battery with a nominal voltage of 7.4 V, connected through an XT30 connector. Since our components required either 5 V or 3.3 V, we implemented two stages of voltage regulation. A TPS566242 buck converter stepped the battery voltage down to 5 V, which supplied our motor driver, encoders, and LiDAR. An LD1117 low-dropout regulator (LDO) further reduced the voltage to 3.3 V for our MCU and IMU.
+We added a P-channel MOSFET for reverse-polarity protection, along with input and output capacitors to reduce voltage fluctuations. We also included a power LED to indicate when our 3.3 V rail was powered visually.
+
+### Microcontroller
+For our MCU, we selected the STM32G431RBT6 due to its available timers, communication peripherals, and GPIO pins. We added 100 nF bypass capacitors near the supply pins to reduce high-frequency noise, along with larger capacitors to handle changes in current demand.
+We also included reset and boot buttons, an ST-Link header for programming and debugging, and a Micro-USB connector for serial communication. We also included an ESD protection IC to protect the USB data lines from electrostatic discharge.
+
+### Motor Driver and Encoders
+To independently control both DC motors, we selected the DRV8411 dual H-bridge motor driver. This allowed us to control each motor's direction and speed through PWM signals supplied by the MCU.
+We included 100 nF and 10 µF bypass capacitors to reduce voltage fluctuations caused by motor switching.
+Each motor's quadrature encoder was supplied with 5 V and connected to an MCU timer to determine wheel velocity and direction for closed-loop control.
+### LiDAR
+Our RPLIDAR C1 required a 5 V supply and communicated with the MCU through UART. We included a five-pin connector to accommodate the supplied LiDAR cable, utilizing four of the five pins for power, ground, transmit, and receive. To provide the LiDAR with an unobstructed 360-degree line of sight, we added a second story to our Romi chassis.
+IMU
+For orientation feedback, we selected the BNO055 IMU, which combines an accelerometer, gyroscope, and magnetometer. The IMU was supplied with 3.3 V and communicated with the MCU through I²C. We included 4.7 kΩ pull-up resistors on both communication lines, along with the recommended bypass capacitors. We utilized the internal oscillator, eliminating the need for an external crystal.
+
+With those requirements outlined, here is what the rest of the board looked like both schematically and in the PCB layout. 
+
+[Schematic Sheet 1]({{ '/assets/ME5305_lab5_Sheet1.pdf' | relative_url }})
+
 ** FOR BRIAN **
 Power distribution
 Include hand calcs
