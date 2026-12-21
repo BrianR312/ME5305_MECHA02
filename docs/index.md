@@ -71,6 +71,18 @@ With those requirements outlined, here is what the rest of the board looked like
 
 [Schematic Sheet 1]({{ '/assets/ME5305_lab5_Sheet1.png' | relative_url }})
 
+### PCB Layout
+[PCB Layout]({{ '/assets/ME5305_PCB.png' | relative_url }})
+
+### Test Points
+To simplify PCB bring-up and troubleshooting, we added four test points for the battery input, 5 V, 3.3 V, and ground. This let us independently verify each voltage rail with a multimeter before testing individual subsystems.
+
+### Design Challenges and Improvements
+During PCB bring-up, we encountered a mix-up with our LDO, which caused the 3.3 V rail to output approximately 4 V. To continue testing, we isolated the voltage rails and supplied them independently using benchtop power supplies.
+Additionally, we initially oriented our XT30 connector backward due to an incorrect online library download. This required us to desolder the four pins and mount it on the underside of the board, highlighting the importance of verifying connector footprints and polarity before manufacturing.
+One of our biggest oversights was not including enough accessible ground, 3.3 V, and 5 V headers. This made connecting additional components and troubleshooting significantly more difficult. In a future revision, we would include additional power headers and removable jumpers between voltage regulation stages to simplify testing and subsystem isolation.
+
+
 ** FOR BRIAN **
 Power distribution
 Include hand calcs
