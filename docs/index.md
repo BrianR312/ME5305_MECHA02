@@ -35,37 +35,24 @@ To summarize our systems, here is a high level circuit diagram outlining how our
 
 ### PCB Design and Challenges
 
-** FOR HOBBS AND BEN **
-Discuss:
-each subsystem and their requirements (motor driver, lidar, IMU, etc.)
-mention bypass capacitors, shunt resistors, and any other special components
-test points
-LDO mix up
-backwards xt-30
-Not enough GND/3v3/5V headers
-
-Talk about board bringup and how we overcame the LDO mix up - testing each component for resistance to validate it and then running off 2 PSUs when LDO removed
-
-A core part of this project was designing a custom PCB in Autodesk Fusion. This led to the creation of a four-layer PCB, manufactured by JLCPCB. This was the final design we created for our power distribution section of the board. 
+A core part of this project was designing a custom PCB using Autodesk Fusion. This led to the creation of a four-layer PCB, manufactured by JLCPCB. This was the final design we created for our power distribution section of the board. 
 
 ![Schematic Sheet 2]({{ '/assets/ME5305_lab5_Sheet2.png' | relative_url }})
 
 ### Power Distribution
-To power our robot, we used a 2S LiPo battery with a nominal voltage of 7.4 V, connected through an XT30 connector. Since our components required either 5 V or 3.3 V, we implemented two stages of voltage regulation. A TPS566242 buck converter stepped the battery voltage down to 5 V, which supplied our motor driver, encoders, and LiDAR. An LD1117 low-dropout regulator (LDO) further reduced the voltage to 3.3 V for our MCU and IMU.
-We added a P-channel MOSFET for reverse-polarity protection, along with input and output capacitors to reduce voltage fluctuations. We also included a power LED to indicate when our 3.3 V rail was powered visually.
+To power our robot, we used a 2S LiPo battery with a nominal voltage of 7.4 V, connected through an XT30 connector. Since our components required either 5 V or 3.3 V, we implemented two stages of voltage regulation. A TPS566242 buck converter stepped the battery voltage down to 5 V, which supplied our motor driver, encoders, and LiDAR. An LD1117 low-dropout regulator (LDO) further reduced the voltage to 3.3 V for our MCU and IMU. An LDO was used for our 3.3 V rail due to the noise requirements from our MCU. We also added a P-channel MOSFET for reverse-polarity protection, along with input and output capacitors to reduce voltage fluctuations. A power LED was added to visually indicate when our 3.3 V rail was powered.
 
 ### Microcontroller
-For our MCU, we selected the STM32G431RBT6 due to its available timers, communication peripherals, and GPIO pins. We added 100 nF bypass capacitors near the supply pins to reduce high-frequency noise, along with larger capacitors to handle changes in current demand.
-We also included reset and boot buttons, an ST-Link header for programming and debugging, and a Micro-USB connector for serial communication. We also included an ESD protection IC to protect the USB data lines from electrostatic discharge.
+For our MCU, we selected the STM32G431RBT6 due to its available timers, communication peripherals, and GPIO pins. We added 100 nF bypass capacitors near the supply pins to reduce high-frequency noise, along with larger capacitors to handle changes in current demand. We also included reset and boot buttons, an ST-Link header for programming and debugging, and a Micro-USB connector for serial communication. Finally, we added an ESD protection IC to protect the USB data lines from electrostatic discharge.
 
 ### Motor Driver and Encoders
-To independently control both DC motors, we selected the DRV8411 dual H-bridge motor driver. This allowed us to control each motor's direction and speed through PWM signals supplied by the MCU.
-We included 100 nF and 10 µF bypass capacitors to reduce voltage fluctuations caused by motor switching.
-Each motor's quadrature encoder was supplied with 5 V and connected to an MCU timer to determine wheel velocity and direction for closed-loop control.
+To independently control both DC motors, we selected the DRV8411 dual H-bridge motor driver. This allowed us to control each motor's direction and speed through PWM signals supplied by the MCU. We included 100 nF and 10 µF bypass capacitors to reduce voltage fluctuations caused by motor switching. Each motor's quadrature encoder was supplied with 5 V and connected to an MCU timer to determine wheel velocity and direction for closed-loop control.
+
 ### LiDAR
 Our RPLIDAR C1 required a 5 V supply and communicated with the MCU through UART. We included a five-pin connector to accommodate the supplied LiDAR cable, utilizing four of the five pins for power, ground, transmit, and receive. To provide the LiDAR with an unobstructed 360-degree line of sight, we added a second story to our Romi chassis.
-IMU
-For orientation feedback, we selected the BNO055 IMU, which combines an accelerometer, gyroscope, and magnetometer. The IMU was supplied with 3.3 V and communicated with the MCU through I²C. We included 4.7 kΩ pull-up resistors on both communication lines, along with the recommended bypass capacitors. We utilized the internal oscillator, eliminating the need for an external crystal.
+
+### IMU
+For orientation feedback and state estimation, we selected the BNO055 IMU, which combines an accelerometer, gyroscope, and magnetometer. The IMU was supplied with 3.3 V and communicated with the MCU through I²C. We included 4.7 kΩ pull-up resistors on both communication lines, along with the recommended bypass capacitors. We utilized the internal oscillator, eliminating the need for an external crystal.
 
 With those requirements outlined, here is what the rest of the board looked like both schematically and in the PCB layout. 
 
@@ -78,14 +65,11 @@ With those requirements outlined, here is what the rest of the board looked like
 To simplify PCB bring-up and troubleshooting, we added four test points for the battery input, 5 V, 3.3 V, and ground. This let us independently verify each voltage rail with a multimeter before testing individual subsystems.
 
 ### Design Challenges and Improvements
-During PCB bring-up, we encountered a mix-up with our LDO, which caused the 3.3 V rail to output approximately 4 V. To continue testing, we isolated the voltage rails and supplied them independently using benchtop power supplies.
-Additionally, we initially oriented our XT30 connector backward due to an incorrect online library download. This required us to desolder the four pins and mount it on the underside of the board, highlighting the importance of verifying connector footprints and polarity before manufacturing.
-One of our biggest oversights was not including enough accessible ground, 3.3 V, and 5 V headers. This made connecting additional components and troubleshooting significantly more difficult. In a future revision, we would include additional power headers and removable jumpers between voltage regulation stages to simplify testing and subsystem isolation.
+During PCB bring-up, we realized that we had ordered the wrong variant of our LDO. This caused the 3.3 V rail to output approximately 4 V. To continue testing, we isolated the voltage rails and supplied them independently using benchtop power supplies. This allowed us to validate each subsystem to ensure our components were not damaged due to the voltage spike on the 3.3 V rail. Luckily, all subsystems and sensors worked as intended and we were later able to replace the incorrect LDO with the proper variant. 
 
+Additionally, we initially soldered our XT30 connector backward due to an incorrect online library download. This required us to desolder the four pins and mount it on the underside of the board, highlighting the importance of verifying connector footprints and polarity before manufacturing. We figured out that the XT30 connector was opposite of what we expected only after plugging in the power supply and turning it in. Luckily, nothing was damaged thanks to our inclusion of the reverse polarity circuit.
 
-** FOR BRIAN **
-Power distribution
-Include hand calcs
+Finally, one of our biggest oversights was not including enough accessible ground, 3.3 V, and 5 V headers. This made connecting additional components and troubleshooting significantly more difficult. In a future revision, we would include additional power headers and removable jumpers between voltage regulation stages to simplify testing and subsystem isolation.
 
 ## Software and Control
 
@@ -121,10 +105,6 @@ Because the LiDAR runs continuously and independently of the MCU, we could not i
 
 ## Testing
 
-** FOR HOBBS **
-Write abt motor parameterization 
-Include plots
-
 For improved control, we allowed for independent velocity control of each motor. Small differences in motor performance and mechanical resistance can cause the robot to drift, even when identical PWM signals are supplied to both motors. To compensate for these differences, we implemented closed-loop proportional-integral velocity controllers using feedback from the quadrature encoders. The control effort equation is as follows:
 $$
 u(t) = K_p e(t) + K_i \int_{0}^{t} e(\tau)\, d\tau
@@ -143,12 +123,13 @@ As shown above, the motor initially responded to the step input but was relative
 
 Although minor fluctuations remained in the measured velocity and PWM duty cycle, the improved response allowed the robot to react more quickly to changes in commanded velocity.
 
-** FOR BRIAN **
-other stuff
+
 ## Reflection and Future Improvement
 
 It is essential to keep in mind how humans may interact with the board to troubleshoot and monitor components. Too often, we couldn't easily tap into our board to figure out what had gone wrong. Adding the test points helped us diagnose the problems with the power distribution circuit, but adding test points for the motor or encoder channels would have made it much easier to develop our firmware and troubleshoot hardware issues. Also, the layout of our board could have been optimized to better fit with the hardware around it. We should have taken more care to place the pin headers to allow for easier access and prevent any interference with the mechanical systems. 
 
 Although there were many things we wish we would have added, there are just as many that we were thankful that we spent the time to add. For example, the reverse polarity protection saved us when the XT30 library we added had the polarity reversed accidentally making us switch the ground and power inputs from the battery into our circuit. Thankfully, when nothing worked we were able to diagnose what had gone wrong and resolder our XT30 plug on the other side of the board to fix the polarity. Another thing we added that was helpful was the extra GPIO pin headers that we allocated in case we needed extra peripheral devices. This let us add a start and stop button to run our code, which is something that we overlooked in our board design. However, we did not have the foresight to add extra ground and power pins along with the GPIO.
+
+Moving forward, there are plenty of improvements we could make to future revisions of our board and software. We are specifically looking at integrating a lightweight computer, such as a Raspberry PI, for path planning and mapping. Additionally, we want to make improvements in the robot's ability to identify the target it is meant to follow. Improvements in how the robot handles temporary occlusions and identification using LiDAR reflectivity data are two areas that we believe would make a big difference in person-following capability. 
 
 
