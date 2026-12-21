@@ -13,7 +13,10 @@ For information on how to use our code, see the GitHub repository linked above.
 
 ## Person Following Demo
 
-[Watch the demonstration](assets/IMG_2670.mov)
+<video controls width="100%">
+  <source src="{{ '/assets/videos/person_follow_demo.mp4' | relative_url }}" type="video/quicktime">
+  Your browser does not support video playback.
+</video>
 
 ## Hardware and Electronics
 
