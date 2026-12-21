@@ -14,7 +14,7 @@ For information on how to use our code, see the GitHub repository linked above.
 ## Person Following Demo
 
 <video controls width="100%">
-  <source src="{{ '/assets/videos/person_follow_demo.mp4' | relative_url }}" type="video/mp4">
+  <source src="{{ '/assets/person_follow_demo.mp4' | relative_url }}" type="video/mp4">
   Your browser does not support video playback.
 </video>
 
