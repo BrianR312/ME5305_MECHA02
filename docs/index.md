@@ -48,7 +48,7 @@ Talk about board bringup and how we overcame the LDO mix up - testing each compo
 
 A core part of this project was designing a custom PCB in Autodesk Fusion. This led to the creation of a four-layer PCB, manufactured by JLCPCB. This was the final design we created for our power distribution section of the board. 
 
-[Schematic Sheet 2]({{ '/assets/ME5305_CHDBot_Sheet2.pdf' | relative_url }})
+[Schematic Sheet 2]({{ '/assets/ME5305_lab5_Sheet2.png' | relative_url }})
 
 ### Power Distribution
 To power our robot, we used a 2S LiPo battery with a nominal voltage of 7.4 V, connected through an XT30 connector. Since our components required either 5 V or 3.3 V, we implemented two stages of voltage regulation. A TPS566242 buck converter stepped the battery voltage down to 5 V, which supplied our motor driver, encoders, and LiDAR. An LD1117 low-dropout regulator (LDO) further reduced the voltage to 3.3 V for our MCU and IMU.
@@ -69,7 +69,7 @@ For orientation feedback, we selected the BNO055 IMU, which combines an accelero
 
 With those requirements outlined, here is what the rest of the board looked like both schematically and in the PCB layout. 
 
-[Schematic Sheet 1]({{ '/assets/ME5305_lab5_Sheet1.pdf' | relative_url }})
+[Schematic Sheet 1]({{ '/assets/ME5305_lab5_Sheet1.png' | relative_url }})
 
 ** FOR BRIAN **
 Power distribution
