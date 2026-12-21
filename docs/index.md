@@ -147,6 +147,8 @@ Although minor fluctuations remained in the measured velocity and PWM duty cycle
 other stuff
 ## Reflection and Future Improvement
 
-** FOR BEN AND HOBBS **
-add whatever insight you want, I'll add mine at the end too
+It is essential to keep in mind how humans may interact with the board to troubleshoot and monitor components. Too often, we couldn't easily tap into our board to figure out what had gone wrong. Adding the test points helped us diagnose the problems with the power distribution circuit, but adding test points for the motor or encoder channels would have made it much easier to develop our firmware and troubleshoot hardware issues. Also, the layout of our board could have been optimized to better fit with the hardware around it. We should have taken more care to place the pin headers to allow for easier access and prevent any interference with the mechanical systems. 
+
+Although there were many things we wish we would have added, there are just as many that we were thankful that we spent the time to add. For example, the reverse polarity protection saved us when the XT30 library we added had the polarity reversed accidentally making us switch the ground and power inputs from the battery into our circuit. Thankfully, when nothing worked we were able to diagnose what had gone wrong and resolder our XT30 plug on the other side of the board to fix the polarity. Another thing we added that was helpful was the extra GPIO pin headers that we allocated in case we needed extra peripheral devices. This let us add a start and stop button to run our code, which is something that we overlooked in our board design. However, we did not have the foresight to add extra ground and power pins along with the GPIO.
+
 
