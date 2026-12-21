@@ -135,11 +135,11 @@ To determine suitable values for Kp and Ki, we created a Python script, motor_st
  
 Before refining the values, we tested Kp = 0.1 and Kp = 0.2. The following graph was produced:
 
-** Add plot 1 **
+![First Closed Loop Motor Step Response]({{ '/assets/Kp 0.1 KI 0.2.png' | relative_url }})
 
 As shown above, the motor initially responded to the step input but was relatively slow to approach the commanded velocity. After about two seconds of operation, the motor had reached only 420 mm/s, approximately 84% of the reference velocity. After several iterations of trial and error, we settled on Kp=0.4 and Ki=0.8 to improve responsiveness while minimizing overshoot. 
 
-** Add plot 2 **
+![Final Motor Step Response]({{ '/assets/0.4 0.8.png' | relative_url }})
 
 Although minor fluctuations remained in the measured velocity and PWM duty cycle, the improved response allowed the robot to react more quickly to changes in commanded velocity.
 
