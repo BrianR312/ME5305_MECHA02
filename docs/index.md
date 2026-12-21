@@ -125,6 +125,17 @@ Because the LiDAR runs continuously and independently of the MCU, we could not i
 Write abt motor parameterization 
 Include plots
 
+For improved control, we allowed for independent velocity control of each motor. Small differences in motor performance and mechanical resistance can cause the robot to drift, even when identical PWM signals are supplied to both motors. To compensate for these differences, we implemented closed-loop proportional-integral velocity controllers using feedback from the quadrature encoders. The control effort equation is as follows:
+$$
+u(t) = K_p e(t) + K_i \int_{0}^{t} e(\tau)\, d\tau
+$$
+Where t is time, tau is the closed-loop time constant, Kp is the proportional gain, and Ki is the integral gain. Kp and Ki are the only two variables we manually set within our main file. 
+
+To determine suitable values for Kp and Ki, we created a Python script, motor_step_response_tau.py. While connected to the board, we used VS Code to run the Python script and send a start command to the STM32 via USB serial communication. This caused one motor to run at a commanded velocity of 500 mm/s while the script recorded the reference velocity, measured velocity, and PWM duty cycle. The collected data was then exported as a CSV file and automatically plotted. This produced a visualization of the motor step response and provided an estimate of the closed-loop time constant using the 63.2% response method. 
+ 
+Before refining the values, we tested Kp = 0.1 and Kp = 0.2. The following graph was produced:
+
+
 ** FOR BRIAN **
 other stuff
 ## Reflection and Future Improvement
