@@ -28,7 +28,7 @@ Our following system is possible because of the RPLIDAR C1. To provide space and
 The Romi chassis utilizes two 120:1 geared DC motors with a nominal operating voltage of 4.5V. We chose to supply the motor driver with 5 V to increase available speed and torque while simplifying power distribution. In the future, we may even allow 6V, since Pololu specifies this is an allowed rating and it gives us greater speed. In hindsight, we would have considered supplying the motor driver directly from the 2S LiPo battery, bypassing the 5 V regulator and allowing greater control over the available motor voltage through PWM. However, direct connection would require appropriate duty-cycle limits and thermal validation. 
 
 To summarize our systems, here is a high level circuit diagram outlining how our systems connect. 
-![Custom PCB Circuit Diagram]({{ '/assets/lidar_fov_90_transparent.png' | relative_url }})
+![Custom PCB Circuit Diagram]({{ '/assets/circuit (1).png' | relative_url }})
 
 ### PCB Design and Challenges
 
