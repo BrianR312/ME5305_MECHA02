@@ -23,13 +23,12 @@ Our following system is possible because of the RPLIDAR C1. To provide space and
 
 The Romi chassis utilizes two 120:1 geared DC motors with a nominal operating voltage of 4.5 V. We chose to supply the motor driver with 5 V to increase available speed and torque while simplifying power distribution. In the future, we may overvolt the motors higher to 7V since Pololu specifies this is an allowed rating and it gives us greater speed. In hindsight, we would have considered supplying the motor driver directly from the 2S LiPo battery, bypassing the 5 V regulator and allowing greater control over the available motor voltage through PWM. However, direct connection would require appropriate duty-cycle limits and thermal validation. 
 
+Our following system is possible because of the RPLIDAR C1. To provide space and a proper line of sight, we purchased a Romi extension plate, which allowed us to mount an elevated platform above the board via standoffs. Behind the PCB, at the end of the lower plate, we had our power source: the 2S LiPo battery, housed in its own 3D-printed enclosure. Unfortunately, we placed the board's XT30 port on the opposite end of the PCB, so we had to create an XT30 extender cable to safely house the battery in the holder. 
 
-** FOR HOBBS AND BEN ** 
-Discuss:
-custom hardware (LiPo battery holder, XT-30 extension cable, etc.)
-LiDAR line of sight (reason for 2nd story on ROMI)
-overvolting DC motors (spec'd for 4.5V, we gave 5V. Can mention how it was still pretty slow and we should have fed them direct from 2S)
-wiring diagram
+The Romi chassis utilizes two 120:1 geared DC motors with a nominal operating voltage of 4.5V. We chose to supply the motor driver with 5 V to increase available speed and torque while simplifying power distribution. In the future, we may even allow 6V, since Pololu specifies this is an allowed rating and it gives us greater speed. In hindsight, we would have considered supplying the motor driver directly from the 2S LiPo battery, bypassing the 5 V regulator and allowing greater control over the available motor voltage through PWM. However, direct connection would require appropriate duty-cycle limits and thermal validation. 
+
+To summarize our systems, here is a high level circuit diagram outlining how our systems connect. 
+![Custom PCB Circuit Diagram]({{ '/assets/lidar_fov_90_transparent.png' | relative_url }})
 
 ### PCB Design and Challenges
 
